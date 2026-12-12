@@ -28,6 +28,16 @@
       "permanent": true
     },
     {
+      "source": "/wellness/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wellness",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/nutrition-v3.html",
       "destination": "/nutrition.html",
       "permanent": false
