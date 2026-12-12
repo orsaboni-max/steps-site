@@ -17,35 +17,39 @@
    להסביר מה לא נשלח. אותם קבצים שדף הבית כבר משתמש בהם. */
 @font-face{font-family:'Heebo';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
 @font-face{font-family:'Heebo';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/heebo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Assistant';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/assistant-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Assistant';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/assistant-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html,body{overflow-x:hidden}
-body{font-family:'Heebo',sans-serif;background:#111;color:#fafafa;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{font-family:'Assistant',system-ui,sans-serif;background:#0B0B0B;color:#F4F2ED;-webkit-font-smoothing:antialiased;min-height:100vh}
 
-.nav{position:sticky;top:0;background:rgba(17,17,17,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.05);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;z-index:100}
-.logo img{height:36px;width:auto}
-.back-btn{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,0.6);text-decoration:none;font-size:14px;font-weight:500;transition:color .3s}
-.back-btn:hover{color:#F5C518}
+.nav{position:sticky;top:0;background:rgba(11,11,11,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(244,242,237,0.05);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;z-index:100}
+.logo img{height:clamp(24px,2.2vw,30px);width:auto;display:block}
+.back-btn{display:inline-flex;align-items:center;min-height:44px;gap:6px;color:rgba(244,242,237,0.6);text-decoration:none;font-size:14px;font-weight:500;transition:color .3s}
+.back-btn:hover{color:#FFD400}
 
 main{max-width:760px;margin:0 auto;padding:60px 5% 80px}
 
-h1{font-size:clamp(28px,5vw,42px);font-weight:900;margin-bottom:8px;color:#fff}
-.updated{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:48px}   /* .35 = 3.21:1, נכשל */
+h1{font-family:'Heebo',sans-serif;font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.035em;line-height:1.1;margin-bottom:10px;color:#F4F2ED}
+.updated{font-size:13px;color:rgba(244,242,237,0.6);margin-bottom:48px}   /* .35 = 3.21:1, נכשל */
 
-h2{font-size:18px;font-weight:700;color:#F5C518;margin:36px 0 12px}
-p{font-size:15px;line-height:1.8;color:rgba(255,255,255,0.7);margin-bottom:12px}
+h2{font-family:'Heebo',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#FFD400;margin:36px 0 12px}
+p{font-size:16px;line-height:1.8;color:rgba(244,242,237,0.8);margin-bottom:12px}
 ul{padding-right:20px;margin-bottom:12px}
-li{font-size:15px;line-height:1.8;color:rgba(255,255,255,0.7);margin-bottom:6px}
-a{color:#F5C518;text-decoration:underline}
-a:hover{color:#fff}
+li{font-size:16px;line-height:1.8;color:rgba(244,242,237,0.8);margin-bottom:6px}
+a{color:#FFD400;text-decoration:underline}
+a:hover{color:#F4F2ED}
+strong{color:#F4F2ED}
 
-.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:24px;margin-top:12px}
-.contact-block{background:rgba(245,197,24,0.06);border:1px solid rgba(245,197,24,0.15);border-radius:14px;padding:24px;margin-top:12px}
-.contact-block p{color:rgba(255,255,255,0.85);margin-bottom:6px}
+.card{background:rgba(244,242,237,0.04);border:1px solid rgba(244,242,237,0.06);border-radius:16px;padding:24px;margin-top:12px}
+.contact-block{background:rgba(255,212,0,0.06);border:1px solid rgba(255,212,0,0.15);border-radius:16px;padding:24px;margin-top:12px}
+.contact-block p{color:rgba(244,242,237,0.85);margin-bottom:6px}
 
-footer{background:#080808;padding:24px 5%;text-align:center;border-top:1px solid rgba(255,255,255,0.04)}
+footer{background:#0B0B0B;padding:24px 5%;text-align:center;border-top:1px solid rgba(244,242,237,0.04)}
 /* היה .2 / .35 — כ-1.9:1 ו-3.1:1, נכשל בתקן. */
-footer p{font-size:12px;color:rgba(255,255,255,0.6)}
-footer a{color:rgba(255,255,255,0.75)}
+footer p{font-size:12px;color:rgba(244,242,237,0.6)}
+footer a{color:rgba(244,242,237,0.75)}
+:focus-visible{outline:2px solid #FFD400;outline-offset:3px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -167,7 +171,7 @@ footer a{color:rgba(255,255,255,0.75)}
       <li>ביטול פחות מ-24 שעות מראש או אי-הגעה ללא הודעה — אין זיכוי</li>
       <li>לביטול: <a href="https://wa.me/972527927575">וואטסאפ 052-792-7575</a></li>
     </ul>
-    <p style="margin-top:12px;font-size:13px;color:rgba(255,255,255,0.45)">בהתאם לתקנות הגנת הצרכן (ביטול עסקה) תשע"א-2010, לצרכן עשויה להיות זכות לביטול תוך 14 יום מהרכישה בגין שירות שטרם ניתן. לפניות בנושא — <a href="https://wa.me/972527927575">צרי קשר</a>.</p>
+    <p style="margin-top:12px;font-size:13px;color:rgba(244,242,237,0.65)">בהתאם לתקנות הגנת הצרכן (ביטול עסקה) תשע"א-2010, לצרכן עשויה להיות זכות לביטול תוך 14 יום מהרכישה בגין שירות שטרם ניתן. לפניות בנושא — <a href="https://wa.me/972527927575">צרי קשר</a>.</p>
   </div>
 
   <h2>13. שינויים במדיניות</h2>

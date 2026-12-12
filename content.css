@@ -207,8 +207,8 @@ h1,h2,h3{font-family:var(--display);font-weight:900;letter-spacing:-.035em;line-
 .prose h3{font-family:var(--body);font-weight:800;letter-spacing:0;font-size:clamp(18px,1.6vw,21px);line-height:1.3;color:var(--bone);margin-top:clamp(26px,3vw,38px)}
 .prose h2+p,.prose h3+p{margin-top:14px}
 .prose strong{color:var(--bone);font-weight:700}
-.prose a{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
-.prose a:hover{text-decoration-thickness:2px}
+.prose a:not(.btn-a):not(.btn-b){color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
+.prose a:not(.btn-a):not(.btn-b):hover{text-decoration-thickness:2px}
 .prose ul,.prose ol{padding-inline-start:22px;display:flex;flex-direction:column;gap:11px}
 .prose li{font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.7;color:var(--t85)}
 .prose li::marker{color:var(--yellow)}
@@ -310,6 +310,7 @@ table.cmp .num{font-family:var(--display);font-weight:900;font-size:19px;color:v
 .faq-q{font-weight:700;font-size:clamp(16.5px,1.5vw,19px);line-height:1.3;color:var(--bone);margin-bottom:10px;display:flex;align-items:flex-start;gap:12px}
 .faq-q::before{content:'?';display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--yellow-tint-2);color:var(--yellow);font-family:var(--display);font-weight:900;font-size:14px;flex-shrink:0;margin-top:1px}
 .faq-a{font-size:clamp(15px,1.25vw,16.5px);line-height:1.75;color:var(--t85);padding-inline-start:40px}
+.cmp td a{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
 .faq-a a{color:var(--yellow);text-decoration:underline}
 @media(max-width:600px){.faq-item{padding:18px 20px}.faq-a{padding-inline-start:0}}
 
