@@ -29,7 +29,7 @@
     },
     {
       "source": "/review",
-      "destination": "https://www.google.com/maps/place//data=!4m3!3m2!1s0x151d3f7fa6727b5f:0x54196e277598c27!12e1",
+      "destination": "https://www.google.com/maps/place//data=!4m3!3m2!1s0x151d3f7fa6727b5f\\:0x54196e277598c27!12e1",
       "permanent": false
     },
     {
