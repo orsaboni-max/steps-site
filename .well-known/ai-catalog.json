@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agenticdiscovery.org/schema/ai-catalog/v1.json",
+  "version": "1.0",
+  "publisher": "stepsnetanya.co.il",
+  "name": "STEPS Fitness Center (Poleg, Netanya)",
+  "updated": "2026-11-26",
+  "resources": [
+    {
+      "name": "Site Summary for LLMs (llms.txt)",
+      "mediaType": "text/markdown",
+      "url": "https://stepsnetanya.co.il/llms.txt",
+      "description": "Concise structured overview of STEPS Fitness Center Poleg, services, pricing, hours, neighborhoods, and official links."
+    },
+    {
+      "name": "Complete Knowledge Base for LLMs (llms-full.txt)",
+      "mediaType": "text/markdown",
+      "url": "https://stepsnetanya.co.il/llms-full.txt",
+      "description": "Full factual reference with studio specifications, full VAT-inclusive pricing tables, 17-studio Israel price survey, neighborhood travel times, youth schedules, and Q&A."
+    },
+    {
+      "name": "XML Sitemap",
+      "mediaType": "application/xml",
+      "url": "https://stepsnetanya.co.il/sitemap.xml",
+      "description": "Canonical index of all 24 public pages on stepsnetanya.co.il."
+    },
+    {
+      "name": "Live Class Schedule API (Poleg Branch)",
+      "mediaType": "application/json",
+      "url": "https://stepsnetanya.co.il/api/schedule",
+      "description": "Public read-only live timetable endpoint backed by Arbox (Poleg branch 18259). Accepts optional ?date=YYYY-MM-DD."
+    }
+  ]
+}
