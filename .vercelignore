@@ -50,3 +50,6 @@ lib/*.test.mjs
 
 # נתוני מדידה פנימיים של החלטות (Search Console וכו') — *.md למעלה לא תופס json
 docs/decisions/*.json
+
+# שלטים להדפסה (שלט ביקורת בגוגל) — לא חלק מהאתר
+print/

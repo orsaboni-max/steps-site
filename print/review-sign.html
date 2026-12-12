@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שלט ביקורת בגוגל — STEPS (A5 להדפסה)</title>
+<!-- שלט לסטודיו: QR לכתיבת ביקורת בגוגל. לא עולה לאתר (print/ חסום ב-.vercelignore).
+     ה-QR מוביל ל-stepsnetanya.co.il/review, הפניה ב-vercel.json לכרטיס STEPS Fitness Center
+     בגוגל מפות (אותו כרטיס כמו קישור הביקורות באתר ובבוט, נבדק 12/12/26).
+     כללי גוגל: מבקשים מכולן, בלי הטבה תמורת ביקורת, והמתאמנת כותבת מהטלפון שלה. -->
+<style>
+@font-face{font-family:Heebo;font-weight:900;src:url(../fonts/heebo-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF}
+@font-face{font-family:Heebo;font-weight:900;src:url(../fonts/heebo-latin.woff2) format("woff2")}
+@font-face{font-family:Assistant;font-weight:300 800;src:url(../fonts/assistant-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF}
+@font-face{font-family:Assistant;font-weight:300 800;src:url(../fonts/assistant-latin.woff2) format("woff2")}
+@page{size:A5 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0B0B0B}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#F4F2ED;font-family:Assistant,sans-serif}
+.sheet{width:148mm;height:210mm;overflow:hidden;margin:0 auto;padding:12mm 13mm 10mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{height:9mm;width:auto}
+h1{font-family:Heebo,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1.02;font-size:14mm;margin-top:9mm}
+h1 b{color:#FFD400;font-weight:900}
+.lede{font-size:5.2mm;font-weight:600;line-height:1.4;margin-top:4.5mm;max-width:112mm;color:#F4F2ED;opacity:.88}
+.qr{margin-top:7mm;background:#F4F2ED;border-radius:6mm;padding:6mm;box-shadow:0 0 0 1.6mm #FFD400}
+.qr img{display:block;width:52mm;height:52mm}
+.how{margin-top:6mm;font-size:5.4mm;font-weight:800;line-height:1.35}
+.how span{display:block;font-weight:300;font-size:4.2mm;opacity:.75;margin-top:1.5mm}
+.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:baseline;border-top:.3mm solid rgba(244,242,237,.22);padding-top:4mm;font-size:3.9mm}
+.foot b{font-weight:800}
+.foot .url{direction:ltr;font-weight:600;opacity:.8}
+
+</style>
+</head>
+<body>
+<main class="sheet">
+  <img class="logo" src="../steps-logo-white.png" alt="STEPS Fitness Center">
+  <h1>כמה מילים<br>בגוגל <b>עוזרות</b><br>לעוד בנות</h1>
+  <p class="lede">ביקורת קצרה עוזרת לנשים בנתניה למצוא אותנו.<br>לוקח דקה.</p>
+  <div class="qr"><img src="review-qr.svg" alt="קוד QR לכתיבת ביקורת על STEPS בגוגל"></div>
+  <p class="how">סרקי עם המצלמה של הטלפון
+    <span>נפתח ישר במסך הכוכבים בגוגל מפות</span></p>
+  <div class="foot">
+    <b>תודה ענקית! צוות STEPS</b>
+    <span class="url">stepsnetanya.co.il/review</span>
+  </div>
+</main>
+</body>
+</html>
