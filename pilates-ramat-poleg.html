@@ -93,24 +93,10 @@
       },
       "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJX3typn8_HRURJ4xZd-KWQQU",
       "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday"
-          ],
-          "opens": "07:00",
-          "closes": "22:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Friday",
-          "opens": "07:00",
-          "closes": "13:00"
-        }
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:15", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday"], "opens": "07:30", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday"], "opens": "06:30", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:15", "closes": "12:00"}
       ],
       "priceRange": "₪230-₪530",
       "currenciesAccepted": "ILS",
@@ -239,7 +225,7 @@
       "name": "מה שעות הפעילות של הסטודיו ברמת פולג?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ראשון עד חמישי 07:00–22:00, שישי 07:00–13:00, ובמוצ״ש שיעורים לפי מערכת השעות החיה באפליקציה. מעל 100 שיעורים בשבוע, כולל שיעורי בוקר מוקדמים ושעות ערב נוחות."
+        "text": "האימונים ראשון עד חמישי מ-07:30 (שלישי וחמישי מ-06:30) עד 21:00, שישי מ-07:15 עד 12:00, ובמוצ״ש לפי מערכת השעות באפליקציה. בטלפון עונים א׳–ה׳ מ-08:00 עד 20:00 וביום ו׳ מ-08:00 עד 12:00, ובוואטסאפ 24/7. מעל 100 שיעורים בשבוע, כולל שיעורי בוקר מוקדמים ושעות ערב נוחות."
       }
     },
     {
@@ -325,7 +311,7 @@
     <p>רוב הסטודיואים לפילאטיס מכשירים בשכונות דרום נתניה מציעים רק רפורמר (לפעמים ב-16–20 מיטות צפופות), מה שמאלץ אותך להחזיק עוד מנוי נפרד לחדר כושר או לשיעורי חיטוב. ב-STEPS יש מעל 100 שיעורים בשבוע בשלושה חללים נפרדים — כולל <strong>~38 שיעורי פילאטיס מכשירים בשבוע</strong>, ~38 שיעורי כוח לנשים, ו-~28 שיעורי Barre, יוגה ו-Sculpt.</p>
     <ul>
       <li><strong>שגרת בוקר נוחה לשכונה:</strong> שיעורים החל מ-07:00 בבוקר (ובשלישי גם 06:30) — מספיקות אימון מלא לפני העבודה או מיד אחרי הורדת הילדים בגנים ובבתי הספר ברמת פולג.</li>
-      <li><strong>שעות ערב עד 22:00 + שישי עד 13:00:</strong> גם אם היום בעבודה התארך, יש לך עוד שיעורי רפורמר וכוח בערב, ושיעורי שישי בבוקר שהפכו למסורת בשכונה.</li>
+      <li><strong>שעות ערב עד 21:00 + שישי עד 12:00:</strong> גם אם היום בעבודה התארך, יש לך עוד שיעורי רפורמר וכוח בערב, ושיעורי שישי בבוקר שהפכו למסורת בשכונה.</li>
       <li><strong>יחס אישי אמיתי, לא פס ייצור:</strong> עד 11 מתאמנות ברפורמר, מדריכות ותיקות שמכירות אותך בשם, יודעות אם יש לך רגישות בגב או בברך ומתאימות קפיצים בלי שתצטרכי לבקש.</li>
       <li><strong>בלי דמי הרשמה ובלי התחייבות שנתית:</strong> מחיר שקוף באתר, ביטול בהתראה של 30 יום בהודעת וואטסאפ. <a href="pilates-price.html">ראי את המחירון המלא וסקר השוק כאן</a>.</li>
     </ul>
@@ -342,7 +328,8 @@
     <div><b>הגעה מרמת פולג:</b> 3–8 דקות הליכה מרחובות שכונת רמת פולג (אמנון ותמר, הצורן, הזמיר, שדרות בן גוריון) · 2 דקות ברכב</div>
     <div><b>חניה:</b> חניה חינם בשפע בחניון הקניון (עילי ותת-קרקעי)</div>
     <div><b>טלפון / וואטסאפ:</b> <a href="tel:+972527927575" dir="ltr">052-792-7575</a></div>
-    <div><b>שעות פעילות:</b> א׳–ה׳ 07:00–22:00 · ו׳ 07:00–13:00 · מוצ״ש לפי מערכת השעות באפליקציה</div>
+    <div><b>אימונים:</b> א׳–ה׳ מ-07:30 (ג׳ ו-ה׳ מ-06:30) עד 21:00 · ו׳ מ-07:15 עד 12:00 · מוצ״ש לפי מערכת השעות</div>
+      <div><b>טלפון:</b> א׳–ה׳ מ-08:00 עד 20:00 · ו׳ מ-08:00 עד 12:00 · <b>וואטסאפ:</b> 24/7</div>
     <div><b>ניווט ישיר:</b> <a href="https://www.google.com/maps/search/?api=1&amp;query=STEPS+Fitness+Center&amp;query_place_id=ChIJX3typn8_HRURJ4xZd-KWQQU" target="_blank" rel="noopener">פתיחה ב-Google Maps ←</a></div>
   </div>
 </section>
@@ -488,7 +475,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q">מה שעות הפעילות של הסטודיו ברמת פולג?</div>
-      <div class="faq-a">ראשון עד חמישי 07:00–22:00, שישי 07:00–13:00, ובמוצ״ש שיעורים לפי מערכת השעות החיה באפליקציה. מעל 100 שיעורים בשבוע, כולל שיעורי בוקר מוקדמים ושעות ערב נוחות.</div>
+      <div class="faq-a">האימונים ראשון עד חמישי מ-07:30 (שלישי וחמישי מ-06:30) עד 21:00, שישי מ-07:15 עד 12:00, ובמוצ״ש לפי מערכת השעות באפליקציה. בטלפון עונים א׳–ה׳ מ-08:00 עד 20:00 וביום ו׳ מ-08:00 עד 12:00, ובוואטסאפ 24/7. מעל 100 שיעורים בשבוע, כולל שיעורי בוקר מוקדמים ושעות ערב נוחות.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">האם יש גם קבוצות לנוער מרמת פולג והסביבה?</div>
@@ -576,7 +563,7 @@
       <div class="ft">צרי קשר</div>
       <div class="fc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.6s6.2-5.6 6.2-10.2a6.2 6.2 0 1 0-12.4 0c0 4.6 6.2 10.2 6.2 10.2Z"/><circle cx="12" cy="10.2" r="2.4"/></svg> אמנון ותמר 6, קניון פולג, קומה 2, נתניה</div>
       <div class="fc" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.8h3.2l1.6 4-2 1.2a12.4 12.4 0 0 0 5.6 5.6l1.2-2 4 1.6v3.2a1.6 1.6 0 0 1-1.7 1.6A16.8 16.8 0 0 1 3.4 5.5 1.6 1.6 0 0 1 5 3.8Z"/></svg> 052-792-7575</div>
-      <div class="fc">⏰ א׳-ה׳ 7:00-22:00 · ו׳ 07:00–13:00 · מוצ״ש: שיעור לפי מערכת השעות בלבד, ללא קבלת קהל או מזכירות</div>
+      <div class="fc">⏰ אימונים: א׳–ה׳ מ-07:30 (ג׳ ו-ה׳ מ-06:30) עד 21:00 · ו׳ מ-07:15 עד 12:00 · מוצ״ש לפי מערכת השעות<br>טלפון: א׳–ה׳ מ-08:00 עד 20:00 · ו׳ מ-08:00 עד 12:00<br>וואטסאפ: עונים 24/7</div>
       <div class="fc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg> <a href="https://www.instagram.com/steps_netanya/" target="_blank" rel="noopener">@steps_netanya</a></div>
     </div>
   </div>
