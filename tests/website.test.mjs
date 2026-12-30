@@ -567,12 +567,14 @@ test('schedule pages retain useful raw HTML without a copied homepage timetable'
     // Opening hours (footer, schema, contact block) alone reach ~10 matches, so a
     // count threshold barely above that would pass on a page carrying no schedule.
     // Anchor on the schedule itself: it has to name every weekday.
+    // 14, not 18, since 30/12/2026: barre.html really holds 16 class times a week now (checked against the live
+    // Arbox schedule for three weeks), after the teen barre class and two stale hours came off the page.
     for (const day of ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי']) {
       assert.ok(visible.includes(day),
         page + ' calls /api/schedule but its server-rendered HTML never names ' + day);
     }
     const times = visible.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/g) || [];
-    assert.ok(times.length >= 18,
+    assert.ok(times.length >= 14,
       page + ' calls /api/schedule but its server-rendered HTML holds only ' +
       times.length + ' times — an AI crawler sees an empty schedule');
     assert.match(visible, /עודכן לאחרונה/,

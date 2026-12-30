@@ -18,12 +18,17 @@
       "permanent": true
     },
     {
+      "source": "/:slug(barre-teens|barre-teens.html)",
+      "destination": "/kids.html",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/:slug(pilates|gym-women|barre|kids|nutrition|pilates-price|pilates-beginners|pilates-or-gym|pilates-postpartum|pilates-ramat-poleg|pilates-ir-yamim|pilates-agamim|pilates-even-yehuda|pilates-teens|barre-beginners|barre-or-pilates|barre-teens|gym-beginners|gym-or-mixed|gym-menopause|yoga-barre-netanya|accessibility|privacy)",
+      "source": "/:slug(pilates|gym-women|barre|kids|nutrition|pilates-price|pilates-beginners|pilates-or-gym|pilates-postpartum|pilates-ramat-poleg|pilates-ir-yamim|pilates-agamim|pilates-even-yehuda|pilates-teens|barre-beginners|barre-or-pilates|gym-beginners|gym-or-mixed|gym-menopause|yoga-barre-netanya|accessibility|privacy)",
       "destination": "/:slug.html",
       "permanent": true
     },
