@@ -10,6 +10,7 @@ images/hero-video-web.mp4
 netlify/
 marketing/
 *.md
+!pricing.md
 _preview/
 _review.html
 .impeccable/

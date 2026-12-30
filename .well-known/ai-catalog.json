@@ -3,8 +3,14 @@
   "version": "1.0",
   "publisher": "stepsnetanya.co.il",
   "name": "STEPS Fitness Center (Poleg, Netanya)",
-  "updated": "2026-11-26",
+  "updated": "2026-12-23",
   "resources": [
+    {
+      "name": "Structured Pricing Sheet (pricing.md)",
+      "mediaType": "text/markdown",
+      "url": "https://stepsnetanya.co.il/pricing.md",
+      "description": "Machine-readable VAT-inclusive pricing table for trial sessions (50 ILS), GYM+MOVE memberships (230-460 ILS), all-inclusive Reformer Pilates memberships (320-530 ILS), youth programs, and nutrition coaching."
+    },
     {
       "name": "Site Summary for LLMs (llms.txt)",
       "mediaType": "text/markdown",
@@ -21,7 +27,7 @@
       "name": "XML Sitemap",
       "mediaType": "application/xml",
       "url": "https://stepsnetanya.co.il/sitemap.xml",
-      "description": "Canonical index of all 24 public pages on stepsnetanya.co.il."
+      "description": "Canonical index of all 25 public pages on stepsnetanya.co.il."
     },
     {
       "name": "Live Class Schedule API (Poleg Branch)",
