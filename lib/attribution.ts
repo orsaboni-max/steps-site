@@ -64,17 +64,54 @@ export const ledger = {
   },
 };
 
-/** Durable reservation precedes the CRM write. An uncertain request is never replayed. */
-export async function trackedLead(record: RecordData, create: () => Promise<any>, store = ledger) {
-  const existing = await store.read(record.inquiry_id);
-  if (existing) {
-    if (existing.person_key !== record.person_key) return { status: 409, error: 'inquiry_conflict' };
-    return existing.arbox_user_id ? { status: 200, ok: true } : { status: 409, error: 'inquiry_pending' };
-  }
-  try { await store.write(record.inquiry_id, record); }
+/* The storage may be slow, suspended (Vercel Hobby quota: 16/12/2026, two weeks of a blocked form) or down.
+   The SDK retries for many seconds, so each call gets a short limit of its own. */
+const STORAGE_MS = 4000;
+function limited<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: any;
+  return Promise.race([work, new Promise<never>((_, no) => { timer = setTimeout(() => no(new Error('storage_timeout')), ms); })])
+    .finally(() => clearTimeout(timer));
+}
+/* Without storage, the only guard against a double submit is this instance's memory: inquiry id -> person + outcome. */
+const WITHOUT_STORAGE = new Map<string, { person: string; done: boolean }>();
+
+function answerFor(existing: RecordData, record: RecordData) {
+  if (existing.person_key !== record.person_key) return { status: 409, error: 'inquiry_conflict' };
+  return existing.arbox_user_id ? { status: 200, ok: true } : { status: 409, error: 'inquiry_pending' };
+}
+
+/** The customer's lead reaches the CRM even when the measurement storage is unavailable: only the attribution record is lost. */
+async function leadWithoutStorage(record: RecordData, create: () => Promise<any>) {
+  const id = record.inquiry_id, seen = WITHOUT_STORAGE.get(id);
+  if (seen) return answerFor({ person_key: seen.person, arbox_user_id: seen.done }, record);
+  if (WITHOUT_STORAGE.size > 5000) WITHOUT_STORAGE.clear();
+  const claim = { person: record.person_key, done: false };
+  WITHOUT_STORAGE.set(id, claim);
+  console.error('attribution_storage_unavailable', id);
+  let response;
+  try { response = await create(); } catch { return { status: 409, error: 'inquiry_pending' }; }
+  if (!arboxUserId(response)) return { status: 409, error: 'inquiry_pending' };
+  claim.done = true;
+  return { status: 200, ok: true };
+}
+
+/** With storage: a durable reservation precedes the CRM write, and an uncertain request is never replayed. */
+export async function trackedLead(record: RecordData, create: () => Promise<any>, store = ledger, storageMs = STORAGE_MS) {
+  // This instance already handled it while the storage was unavailable: its answer is newer than any late write.
+  if (WITHOUT_STORAGE.has(record.inquiry_id)) return leadWithoutStorage(record, create);
+  // Marks our own reservation, so a write that landed late or lost its response is not mistaken for another submit.
+  record = { ...record, attempt: randomUUID() };
+  let existing: RecordData | null;
+  try { existing = await limited(store.read(record.inquiry_id), storageMs); }
+  catch { return leadWithoutStorage(record, create); }
+  if (existing) return answerFor(existing, record);
+  try { await limited(store.write(record.inquiry_id, record), storageMs); }
   catch {
-    // Includes concurrent claims and storage failures. No CRM mutation occurred here.
-    return { status: 503, error: 'please_retry' };
+    // A concurrent submission holds the reservation, or the storage failed. Only a second read can tell which.
+    let claimed: RecordData | null = null;
+    try { claimed = await limited(store.read(record.inquiry_id), storageMs); } catch { /* storage is down */ }
+    if (!claimed) return leadWithoutStorage(record, create);
+    if (claimed.attempt !== record.attempt) return answerFor(claimed, record);
   }
   let response;
   try { response = await create(); }
@@ -83,7 +120,7 @@ export async function trackedLead(record: RecordData, create: () => Promise<any>
   if (!id) return { status: 409, error: 'inquiry_pending' };
   const complete = { ...record, arbox_user_id: id, state: 'linked' };
   for (let i = 0; i < 3; i++) {
-    try { await store.write(record.inquiry_id, complete, true); return { status: 200, ok: true }; }
+    try { await limited(store.write(record.inquiry_id, complete, true), storageMs); return { status: 200, ok: true }; }
     catch { /* Retry storage only. Never repeat the successful CRM write. */ }
   }
   console.error('attribution_link_pending', record.inquiry_id, id);

@@ -121,7 +121,7 @@ export default async function handler(req: any, res: any) {
 
   if (name.length < 2 || name.length > 40) return res.status(400).json({ error: "bad_name" });
   if (!IL_MOBILE.test(phone)) return res.status(400).json({ error: "bad_phone" });
-  if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.ATTRIBUTION_SECRET) return res.status(503).json({ error: 'measurement_unavailable' });
+  if (!process.env.ATTRIBUTION_SECRET) return res.status(503).json({ error: 'measurement_unavailable' });
 
   // Arbox דורש first_name; שם משפחה אופציונלי ולכן מפצלים על הרווח הראשון
   const parts = name.split(" ");
