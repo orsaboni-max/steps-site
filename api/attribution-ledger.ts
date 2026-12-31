@@ -1,6 +1,5 @@
-import { ledger } from '../lib/attribution.ts';
 import { authorized } from '../lib/outcomes.ts';
-import { buildFeed, readSince } from '../lib/ledger-feed.ts';
+import { buildFeed, feedCut, feedSource } from '../lib/ledger-feed.ts';
 
 /**
  * Ledger-only read for the STEPS backend's free inquiry-to-payment alert.
@@ -16,8 +15,8 @@ export default async function handler(req: any, res: any) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({ error: 'not_configured' });
   try {
     const since = typeof req.query?.since === 'string' && Number.isFinite(Date.parse(req.query.since)) ? req.query.since : null;
-    // `since` = only records written since then (the backend merges); without it, the complete ledger.
-    return res.status(200).json(buildFeed(since ? await readSince(since) : await ledger.all(), from));
+    // `since` = only records written since then (the backend merges); without it, every record the feed can hold.
+    return res.status(200).json(buildFeed(await feedSource.readSince(feedCut(from, since)), from));
   } catch {
     return res.status(503).json({ error: 'ledger_unavailable' });
   }

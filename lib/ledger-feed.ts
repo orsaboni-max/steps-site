@@ -61,3 +61,18 @@ export async function readSince(since: string | null, deps = { list, read: (id: 
   } while (cursor);
   return rows;
 }
+
+/**
+ * Where a read may start. A record is never written before it is created, so one written before `from` (less a day, for the
+ * time zone) cannot be in the feed. Without this floor the daily complete read grew with every inquiry ever made, and the
+ * free Blob quota (10,000 reads a month) that ran out on 16/12/2026 would have run out again.
+ */
+export function feedCut(from: string, since: string | null): string {
+  const start = from < LEDGER_ACTIVATION_DAY ? LEDGER_ACTIVATION_DAY : from;
+  const floor = Date.parse(start) - 86_400_000;
+  const asked = since ? Date.parse(since) : NaN;
+  return new Date(Number.isFinite(asked) ? Math.max(asked, floor) : floor).toISOString();
+}
+
+/** The handler's reader, replaceable in tests. */
+export const feedSource = { readSince: (since: string | null) => readSince(since) };
